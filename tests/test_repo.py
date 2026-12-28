@@ -7,6 +7,7 @@ from _load import ROOT, SKILLS_DIR
 
 SKILLS = ["founder-board", "founder-marketing", "founder-cfo", "founder-consumer", "founder-launch",
           "founder-pricing", "founder-offer", "founder-competitors", "founder-brand", "founder-ops", "founder-plan"]
+EXTRA = ["anti-clone"]  # not a founder skill: the plugin copy and README still count the eleven
 ABOUT = ("Eleven free Claude skills that test a business before you launch it: a board trained on Hormozi, "
          "Thiel and Jobs, a marketing director, a CFO, and a consumer panel of 100 buyer agents. Free, MIT.")
 
@@ -32,7 +33,7 @@ def text_files():
 class Repo(unittest.TestCase):
     def test_eleven_skill_folders(self):
         found = sorted(d for d in os.listdir(SKILLS_DIR) if os.path.isfile(os.path.join(SKILLS_DIR, d, "SKILL.md")))
-        self.assertEqual(found, sorted(SKILLS))
+        self.assertEqual(found, sorted(SKILLS + EXTRA))
 
     def test_frontmatter_name_and_description(self):
         for s in SKILLS:
